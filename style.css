@@ -1,0 +1,111 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+body { background: #0f1115; color: #eaeaea; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 30px;
+  background: #171a21;
+  border-bottom: 1px solid #262a33;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-wrap: wrap;
+}
+.logo { font-size: 20px; font-weight: bold; color: #fff; text-decoration: none; white-space: nowrap; }
+.nav-link { color: #cfd3da; text-decoration: none; font-size: 14px; white-space: nowrap; }
+.nav-link:hover, .nav-link.active { color: #fff; }
+
+/* ---------- Layout ---------- */
+.container { padding: 24px 30px; max-width: 1300px; margin: 0 auto; }
+.section-title { margin-bottom: 16px; font-size: 18px; color: #ddd; }
+.hint { color: #8a92a3; font-size: 13px; margin-bottom: 16px; }
+
+/* ---------- Dashboard cards ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 30px; }
+.stat-card { background: #171a21; border-radius: 10px; padding: 20px; }
+.stat-label { font-size: 12px; color: #8a92a3; text-transform: uppercase; margin-bottom: 8px; }
+.stat-value { font-size: 26px; font-weight: 700; }
+.stat-card.alert .stat-value { color: #ff6666; }
+
+.quick-links { display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
+
+/* ---------- Buttons ---------- */
+.btn-primary { background: #3d8bfd; color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
+.btn-primary:hover { background: #5b9dff; }
+.btn-danger { background: #ff4d4d; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.btn-danger:hover { background: #ff6666; }
+.btn-secondary { background: #262a33; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.btn-secondary:hover { background: #333944; }
+.btn-small { padding: 5px 12px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; background: #3d8bfd; color: #fff; }
+.btn-small:hover { background: #5b9dff; }
+
+/* ---------- Forms ---------- */
+.search-box, .form-input, textarea.form-input, select.form-input {
+  padding: 10px 14px; border-radius: 6px; border: 1px solid #2c3240;
+  background: #10131a; color: #fff; outline: none; width: 100%;
+}
+.form-card { background: #171a21; padding: 24px; border-radius: 12px; margin-bottom: 24px; }
+.form-label { display: block; margin: 12px 0 6px; font-size: 13px; color: #ccc; }
+.form-row { display: flex; gap: 14px; }
+.form-row > div { flex: 1; }
+.form-status { margin-top: 12px; font-size: 13px; }
+.form-status.ok { color: #4dff88; }
+.form-status.err { color: #ff6666; }
+
+/* ---------- Tables ---------- */
+table.data-table { width: 100%; border-collapse: collapse; background: #171a21; border-radius: 10px; overflow: hidden; }
+table.data-table th, table.data-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #262a33; font-size: 14px; }
+table.data-table th { color: #8a92a3; font-weight: 600; font-size: 11px; text-transform: uppercase; background: #14161c; }
+table.data-table tr:last-child td { border-bottom: none; }
+table.data-table td.low-stock { color: #ff8080; font-weight: 600; }
+.empty-msg { color: #888; margin: 30px 0; text-align: center; }
+
+/* ---------- Billing screen ---------- */
+.billing-layout { display: grid; grid-template-columns: 1fr 420px; gap: 24px; align-items: start; }
+.picker-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #171a21; border-radius: 8px; margin-bottom: 8px; }
+.picker-info { display: flex; flex-direction: column; }
+.picker-name { font-weight: 600; font-size: 14px; }
+.picker-meta { font-size: 12px; color: #8a92a3; }
+
+.cart-panel { background: #171a21; border-radius: 10px; padding: 18px; position: sticky; top: 90px; }
+.cart-line { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #262a33; }
+.cart-line-name { flex: 1; font-size: 13px; }
+.cart-qty-input { width: 50px; padding: 5px; text-align: center; border-radius: 6px; border: 1px solid #2c3240; background: #10131a; color: #fff; }
+.cart-line-total { font-size: 13px; font-weight: 600; min-width: 70px; text-align: right; }
+
+.totals-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; color: #cfd3da; }
+.totals-row.grand { font-size: 18px; font-weight: 700; color: #fff; border-top: 1px solid #262a33; margin-top: 8px; padding-top: 10px; }
+
+/* ---------- Invoice (printable) ---------- */
+.invoice-sheet {
+  background: #fff; color: #111; max-width: 700px; margin: 20px auto;
+  padding: 40px; border-radius: 8px;
+}
+.invoice-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #222; padding-bottom: 16px; margin-bottom: 20px; }
+.invoice-shop-name { font-size: 24px; font-weight: 800; }
+.invoice-shop-tag { font-size: 12px; color: #555; }
+.invoice-meta { text-align: right; font-size: 13px; color: #333; }
+.invoice-customer { margin-bottom: 20px; font-size: 14px; }
+table.invoice-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+table.invoice-table th, table.invoice-table td { padding: 8px 6px; text-align: left; font-size: 13px; border-bottom: 1px solid #ddd; }
+table.invoice-table th { text-transform: uppercase; font-size: 11px; color: #555; }
+.invoice-totals { max-width: 260px; margin-left: auto; }
+.invoice-totals .totals-row { color: #333; }
+.invoice-totals .totals-row.grand { color: #111; border-top: 2px solid #222; }
+.invoice-actions { text-align: center; margin: 20px 0; }
+.invoice-footer { text-align: center; color: #777; font-size: 12px; margin-top: 30px; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .invoice-sheet { box-shadow: none; margin: 0; max-width: 100%; }
+}
+
+@media (max-width: 900px) {
+  .billing-layout { grid-template-columns: 1fr; }
+  .cart-panel { position: static; }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickBill - Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">🧾 QuickBill</a>
+    <a href="index.html" id="navDashboard" class="nav-link">Dashboard</a>
+    <a href="billing.html" id="navBilling" class="nav-link">New Bill</a>
+    <a href="inventory.html" id="navInventory" class="nav-link">Inventory</a>
+    <a href="history.html" id="navHistory" class="nav-link">Bill History</a>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Dashboard</h2>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Revenue</div>
+        <div id="statRevenue" class="stat-value">Rs. 0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Bills Generated</div>
+        <div id="statBills" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Products in Inventory</div>
+        <div id="statProducts" class="stat-value">0</div>
+      </div>
+      <div class="stat-card alert">
+        <div class="stat-label">Low Stock Alerts</div>
+        <div id="statLowStock" class="stat-value">0</div>
+      </div>
+    </div>
+
+    <div class="quick-links">
+      <a href="billing.html" class="btn-primary">+ Create New Bill</a>
+      <a href="inventory.html" class="btn-primary" style="background:#262a33;">Manage Inventory</a>
+      <a href="history.html" class="btn-primary" style="background:#262a33;">View Bill History</a>
+    </div>
+
+    <h3 class="section-title">Low Stock Items</h3>
+    <div id="lowStockTable"></div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    setActiveNav('navDashboard');
+    loadDashboard();
+  </script>
+</body>
+</html>

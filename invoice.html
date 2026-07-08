@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice - QuickBill</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar no-print">
+    <a href="index.html" class="logo">🧾 QuickBill</a>
+    <a href="index.html" class="nav-link">Dashboard</a>
+    <a href="billing.html" class="nav-link">New Bill</a>
+    <a href="inventory.html" class="nav-link">Inventory</a>
+    <a href="history.html" class="nav-link">Bill History</a>
+  </header>
+
+  <div class="invoice-actions no-print">
+    <button class="btn-primary" onclick="window.print()">🖨️ Print Invoice</button>
+    <a href="billing.html" class="btn-primary" style="background:#262a33;">+ New Bill</a>
+    <a href="history.html" class="btn-primary" style="background:#262a33;">Back to History</a>
+  </div>
+
+  <div id="invoiceContainer" class="invoice-sheet" style="display:none;">
+    <div class="invoice-header">
+      <div>
+        <div class="invoice-shop-name">QuickBill Store</div>
+        <div class="invoice-shop-tag">123 Market Road, Delhi &middot; GSTIN: 07ABCDE1234F1Z5</div>
+      </div>
+      <div class="invoice-meta">
+        <div><b>Invoice #:</b> <span id="invNumber"></span></div>
+        <div><b>Date:</b> <span id="invDate"></span></div>
+      </div>
+    </div>
+
+    <div class="invoice-customer">
+      <div><b>Billed to:</b> <span id="invCustomerName"></span></div>
+      <div><b>Phone:</b> <span id="invCustomerPhone"></span></div>
+    </div>
+
+    <table class="invoice-table">
+      <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead>
+      <tbody id="invItemsBody"></tbody>
+    </table>
+
+    <div class="invoice-totals">
+      <div class="totals-row"><span>Subtotal</span><span id="invSubtotal"></span></div>
+      <div class="totals-row"><span>Discount</span><span id="invDiscount"></span></div>
+      <div class="totals-row"><span>Tax</span><span id="invTax"></span></div>
+      <div class="totals-row grand"><span>Grand Total</span><span id="invGrandTotal"></span></div>
+    </div>
+
+    <div class="invoice-footer">Thank you for shopping with us!</div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    loadInvoice();
+  </script>
+</body>
+</html>

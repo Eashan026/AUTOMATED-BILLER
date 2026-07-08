@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickBill - New Bill</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">🧾 QuickBill</a>
+    <a href="index.html" id="navDashboard" class="nav-link">Dashboard</a>
+    <a href="billing.html" id="navBilling" class="nav-link">New Bill</a>
+    <a href="inventory.html" id="navInventory" class="nav-link">Inventory</a>
+    <a href="history.html" id="navHistory" class="nav-link">Bill History</a>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Create a New Bill</h2>
+
+    <div class="billing-layout">
+      <!-- Left: product picker -->
+      <div>
+        <input type="text" id="pickerSearch" class="search-box" placeholder="Search products to add..." style="margin-bottom:14px;">
+        <div id="pickerList"></div>
+      </div>
+
+      <!-- Right: current bill / cart -->
+      <div class="cart-panel">
+        <h3 class="section-title">Current Bill</h3>
+
+        <label class="form-label">Customer Name</label>
+        <input type="text" id="customerName" class="form-input" placeholder="Walk-in Customer">
+
+        <label class="form-label">Phone (optional)</label>
+        <input type="text" id="customerPhone" class="form-input">
+
+        <div id="cartLines" style="margin: 16px 0;"></div>
+
+        <div class="form-row">
+          <div>
+            <label class="form-label">Discount %</label>
+            <input type="number" id="discountPercent" class="form-input" value="0" min="0" max="100" oninput="computeTotals()">
+          </div>
+          <div>
+            <label class="form-label">Tax / GST %</label>
+            <input type="number" id="taxPercent" class="form-input" value="18" min="0" max="100" oninput="computeTotals()">
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="totals-row"><span>Subtotal</span><span id="sumSubtotal">Rs. 0.00</span></div>
+          <div class="totals-row"><span>Discount</span><span id="sumDiscount">- Rs. 0.00</span></div>
+          <div class="totals-row"><span>Tax</span><span id="sumTax">+ Rs. 0.00</span></div>
+          <div class="totals-row grand"><span>Grand Total</span><span id="sumGrandTotal">Rs. 0.00</span></div>
+        </div>
+
+        <button class="btn-primary" style="width:100%; margin-top:16px;" onclick="generateBill()">Generate Bill</button>
+        <p id="billStatus" class="form-status"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    setActiveNav('navBilling');
+    loadProductPicker();
+    renderBillCart();
+    document.getElementById('pickerSearch').addEventListener('input', loadProductPicker);
+  </script>
+</body>
+</html>
